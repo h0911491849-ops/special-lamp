@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>定位測試頁面</h1>
+    <button onclick="getLocation()">獲取位置</button>
+    <p id="demo"></p>
+
+    <script>
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+            } else {
+                document.getElementById("demo").innerHTML = "您的瀏覽器不支援定位功能。";
+            }
+        }
+
+        function showPosition(position) {
+            var lat = position.coords.latitude;
+            var long = position.coords.longitude;
+            document.getElementById("demo").innerHTML = "緯度: " + lat + "<br>經度: " + long;
+            // 這裡可以加入 Fetch API 將數據發送到您的伺服器
+        }
+
+        function showError(error) {
+            document.getElementById("demo").innerHTML = "錯誤代碼: " + error.code;
+        }
+    </script>
+</body>
+</html>
